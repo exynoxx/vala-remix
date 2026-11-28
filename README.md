@@ -15,15 +15,27 @@ All are parser desugarings (no runtime cost);
 
 ### Performance Optimizations
 
-| Optimization | Gain (`-O2`) |
-|---|---|
-| String `switch` via `g_strcmp0` (no quark interning) | 9×, 7.7 GB → 3 MB |
-| `s.length` hoisted out of loop conditions | up to 90× |
-| Nullable locals on the stack, unboxed `T?` returns (internal methods) | 6–13× |
-| Unboxed `int64`/`double` generic args (`GenericArray<double>`) | 3–4×, 3–4× less memory |
-| Closures capture `self` only when used | 2.7× |
-| Default `-O2` / `$CFLAGS` when valac runs cc | 1.7–12× |
-| Cached signal ids, unchecked provable upcasts | 1.15× |
+- String `switch` via `g_strcmp0` (no quark interning)
+- `s.length` hoisted out of loop conditions
+- Nullable locals on the stack, unboxed `T?` returns (internal methods)
+- Unboxed `int64`/`double` generic args (`GenericArray<double>`)
+- Closures capture `self` only when used
+- Default `-O2` / `$CFLAGS` when valac runs cc
+- Cached signal ids, unchecked provable upcasts
+
+Benchmark: [`benchmarks/logbench`](benchmarks/logbench), a logfmt access-log
+analyzer written as ordinary Vala, 2M lines (`./bench.sh`, hyperfine, 10 runs):
+
+| Build | Time | Peak RSS | vs `upstream-O2` |
+|---|---|---|---|
+| upstream valac (no `-O`) | 15.98 s | 170 MB | 0.57× |
+| upstream valac `-O2` | 9.06 s | 170 MB | 1.00× |
+| upstream main + unboxing only, `-O2` | 7.75 s | 41 MB | 1.17× |
+| vala-remix | 7.60 s | 40 MB | 1.19× |
+
+Nearly all of the gain, and all of the memory drop, comes from the unboxing
+changes; the rest of the program's time is I/O, `substring` and `HashTable`
+work that codegen doesn't touch.
 
 plain `valac` now builds with `-O2`; 64-bit generic args need a 64-bit target; internal `T?` methods return a struct by value.
 Build: `autoreconf -fi && ./configure --disable-valadoc && make`.
