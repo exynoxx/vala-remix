@@ -9,6 +9,7 @@ int x { get => _x; set => _x = value; }  // expression-bodied accessors
 if (o is Foo f) f.bar ();        // type test with binding (f usable in the block)
 if (o is not Foo) return;        // negated type test (also: o is not Foo f)
 foreach (var i in 0..n) { }      // half-open range loop, n evaluated once
+x ??= make ();                   // if (x == null) x = make (); statement only
 ```
 
 All are parser desugarings (no runtime cost);

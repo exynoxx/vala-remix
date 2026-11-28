@@ -31,6 +31,7 @@ public enum Vala.TokenType {
 	ASSIGN_BITWISE_AND,
 	ASSIGN_BITWISE_OR,
 	ASSIGN_BITWISE_XOR,
+	ASSIGN_COALESCE,
 	ASSIGN_DIV,
 	ASSIGN_MUL,
 	ASSIGN_PERCENT,
@@ -168,6 +169,7 @@ public enum Vala.TokenType {
 		case ASSIGN_BITWISE_AND: return "`&='";
 		case ASSIGN_BITWISE_OR: return "`|='";
 		case ASSIGN_BITWISE_XOR: return "`^='";
+		case ASSIGN_COALESCE: return "`??='";
 		case ASSIGN_DIV: return "`/='";
 		case ASSIGN_MUL: return "`*='";
 		case ASSIGN_PERCENT: return "`%='";

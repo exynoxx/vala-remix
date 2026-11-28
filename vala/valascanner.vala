@@ -1031,6 +1031,10 @@ public class Vala.Scanner {
 				if (current < end && current[0] == '?') {
 					type = TokenType.OP_COALESCING;
 					current++;
+					if (current < end && current[0] == '=') {
+						type = TokenType.ASSIGN_COALESCE;
+						current++;
+					}
 				}
 				break;
 			case '|':

@@ -1949,6 +1949,7 @@ public class Vala.Parser : CodeVisitor {
 		case TokenType.ASSIGN_BITWISE_AND:
 		case TokenType.ASSIGN_BITWISE_OR:
 		case TokenType.ASSIGN_BITWISE_XOR:
+		case TokenType.ASSIGN_COALESCE:
 		case TokenType.ASSIGN_DIV:
 		case TokenType.ASSIGN_MUL:
 		case TokenType.ASSIGN_PERCENT:
@@ -2297,6 +2298,20 @@ public class Vala.Parser : CodeVisitor {
 	Statement parse_expression_statement () throws ParseError {
 		var begin = get_location ();
 		var expr = parse_statement_expression ();
+		if (accept (TokenType.ASSIGN_COALESCE)) {
+			// x ??= y;  ->  if (x == null) x = y;
+			var rhs = parse_expression ();
+			var src = get_src (begin);
+			expect (TokenType.SEMICOLON);
+			var end = get_location ();
+			rollback (begin);
+			var target = parse_conditional_expression (); // second AST copy of x
+			rollback (end);
+			var cond = new BinaryExpression (BinaryOperator.EQUALITY, expr, new NullLiteral (src), src);
+			var body = new Block (src);
+			body.add_statement (new ExpressionStatement (new Assignment (target, rhs, AssignmentOperator.SIMPLE, src), src));
+			return new IfStatement (cond, body, null, src);
+		}
 		var src = get_src (begin);
 		expect (TokenType.SEMICOLON);
 		return new ExpressionStatement (expr, src);

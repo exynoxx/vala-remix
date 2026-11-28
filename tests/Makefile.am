@@ -1001,6 +1001,7 @@ TESTS = \
 	parser/array-length.vala \
 	parser/assignment.vala \
 	parser/remix-syntax.vala \
+	parser/coalesce-assign.vala \
 	parser/is-binding-lambda.test \
 	parser/attribute-duplicate.test \
 	parser/attribute-missing-literal.test \
