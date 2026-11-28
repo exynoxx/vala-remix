@@ -27,12 +27,12 @@ All are parser desugarings (no runtime cost);
 Benchmark: [`benchmarks/logbench`](benchmarks/logbench), a logfmt access-log
 analyzer written as ordinary Vala, 2M lines (`./bench.sh`, hyperfine, 10 runs):
 
-| Build | Time | Peak RSS | vs `upstream-O2` |
+| Build | Time | Peak RSS | Time vs `upstream-O2` (lower is faster) |
 |---|---|---|---|
-| upstream valac (no `-O`) | 15.98 s | 170 MB | 0.57× |
+| upstream valac (no `-O`) | 15.98 s | 170 MB | 1.76× |
 | upstream valac `-O2` | 9.06 s | 170 MB | 1.00× |
-| upstream main + unboxing only, `-O2` | 7.75 s | 41 MB | 1.17× |
-| vala-remix | 7.60 s | 40 MB | 1.19× |
+| upstream main + unboxing only, `-O2` | 7.75 s | 41 MB | 0.86× |
+| vala-remix | 7.60 s | 40 MB | 0.84× |
 
 Nearly all of the gain, and all of the memory drop, comes from the unboxing
 changes; the rest of the program's time is I/O, `substring` and `HashTable`
